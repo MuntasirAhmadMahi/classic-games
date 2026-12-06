@@ -150,23 +150,30 @@ void UpdateGame() {
                 break;
         }
 
+        // Wall collision
+        if (head->r < 0 || head->c < 0 || head->r >= row || head->c >= column) {
+            gameOver = true;
+            return;
+        }
+
         // Self collision, O(1)
         if (grid[head->r][head->c] == FILLED) {
             gameOver = true;
             return;
         }
         grid[head->r][head->c] = FILLED;
-
-        // Wall collision
-        if (head->r < 0 || head->c < 0 || head->r >= row || head->c >= column) {
-            gameOver = true;
-            return;
-        }
     }
 
     // Generate food
     if (!food.active) {
+        int remSquares = (row * column) - snake.length;
+        if (remSquares == 0) {
+            gameOver = true;
+            return;
+        }
+
         food.active = true;
+        
         while (true) {
             int r = GetRandomValue(0, row - 1);
             int c = GetRandomValue(0, column - 1);
